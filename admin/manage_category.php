@@ -26,6 +26,19 @@
                             <th class="border p-3">Action</th>
                         </tr>
                     </thead>
+                    <tbody>
+                        <?php
+                        $data = calling_data($connect, "category");
+                        foreach($data as $key => $value){
+                            echo "<tr>
+                            <td class='border p-3'>".$value['id']."</td>
+                            <td class='border p-3'>".$value['cat_title']."</td>
+                            <td class='border p-3'></td>
+                            </tr>";
+                        }
+                        
+                        ?>
+                    </tbody>
                 </table>
             </div>
         </div>
@@ -37,9 +50,23 @@
                         <input type="text" placeholder="e,g fassion" name="title" class="w-full border px-3 py-2 rounded">
                     </div>
                     <div class="mb-3">
-                        <input type="submit" class="bg-black text-white px-3 py-2 w-full rounded">
+                        <input type="submit" name="create" class="bg-black text-white px-3 py-2 w-full rounded">
                     </div>
                 </form>
+                <?php
+                if(isset($_POST['create'])){
+                    $data =[
+                        'cat_title' => $_POST['title']
+                    ];
+                    if(insert_data($connect, "category", $data)){
+                        redirect("manage_category.php");
+
+                    }
+                    else{
+                        msg("creating category failed");
+                    }
+                }
+                ?>
             </div>
         </div> 
     </div>

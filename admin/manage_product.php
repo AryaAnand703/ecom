@@ -16,7 +16,7 @@
 <div class="w-3/12"><?php include_once("common/sidebar.php") ?></div>
 <div class="w-9/12">
     <div class="flex flex-1 gap-10">
-        <div class="w-9/12">
+        <div class="w-full">
             <div class="w-full border">
                 <table class="w-full border">
                     <thead>
@@ -31,22 +31,7 @@
                     </thead>
                 </table>
             </div>
-        </div>
-            <div class="w-3/12">
-                <div class="bg-sky-200 p-3 rounded shadow">
-                    <form action="" method="post">
-                        <div class="mb-3 flex flex-col">
-                            <label for=""> category title </label>
-                            <input type="text" placeholder="e,g fassion" name="title" class="w-full border px-3 py-2 rounded">
-                        </div>
-                        <div class="mb-3">
-                            <input type="submit" class="bg-black text-white px-3 py-2 w-full rounded">
-                        </div>
-                    </form>
-                </div>
-            </div>
-        
-    </div>
+        </div></div>
 </div>
 </div>
 
