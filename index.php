@@ -1,4 +1,11 @@
-<?php include_once("function/config.php")?>
+<?php include_once("function/config.php");
+
+//     $data = [
+//                 'name' => 'arya',
+//                 'roll' => 12441
+//     ];
+//     insert_data($connect, "student",$data);
+// ?>
 
 <!DOCTYPE html>
 <html lang="en">

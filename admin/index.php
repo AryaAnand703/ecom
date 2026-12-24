@@ -14,8 +14,8 @@
 <?php include_once("common/adminhadder.php") ?>
 <!-- sidebar -->
  <div class="flex px-[10%] mt-5 gap-10">
-<div class="w-2/12"><?php include_once("common/sidebar.php") ?></div>
-<div class="w-10/12">
+<div class="w-3/12"><?php include_once("common/sidebar.php") ?></div>
+<div class="w-9/12">
     <div class="grid grid-cols-2 gap-10">
         <div class="bg-rose-600 text-white px-3 py-2 rounded shadow">
             <h1 class="text-5xl font-semibold"> 50</h1>
