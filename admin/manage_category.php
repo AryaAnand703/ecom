@@ -60,8 +60,6 @@
                     ];
                     if(insert_data($connect, "category", $data))
                         redirect("manage_category.php");
-
-                    
                 }
                 ?>
             </div>

@@ -10,7 +10,6 @@
     <title>Document</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-
 <body>
     <?php include_once("common/adminhadder.php") ?>
     <!-- sidebar -->
@@ -33,7 +32,7 @@
                         <!-- category -->
                         <div class="mb-3 flex flex-col">
                             <label for="">Category</label>
-                            <select name="category_id" class="w-full border px-3 py-2 rounded">
+                            <select name="caxtegory_id" class="w-full border px-3 py-2 rounded">
                                 <option value="">Select Category</option>
                                 <?php
                                 $category = calling_data($connect, "category");
@@ -69,11 +68,9 @@
                     </form>
                     <?php
                     if (isset($_POST['create'])) {
-
                         $image = $_FILES['image']['name'];
                         $tmp_image = $_FILES['image']['tmp_name'];
                         move_uploaded_file($tmp_image, "../resorce/product_image/$image");
-
                         $data = [
                             'title' => $_POST['title'],
                             'brand' => $_POST['brand'],
