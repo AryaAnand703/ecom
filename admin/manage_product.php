@@ -43,7 +43,7 @@
                                         <del>₹<?php echo $d['price'];?></del>
                                     </td>
                                     <td class="border p-3">
-                                        <img src='../resorce/product_images/<?php echo $d['image'];?>' width="100px"/></td>
+                                        <img src='../resorce/product_image/<?php echo $d['image'];?>' width="100px"/></td>
                                     <td class="border p-3">
                                         <a href="" class="bg-red-500 text-white px-3 py-2 text-xs">X</a>
                                     </td>
