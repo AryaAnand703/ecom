@@ -1,3 +1,6 @@
+<?php include_once("../database/db.php"); 
+    include_once("../function/config.php")
+?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -27,13 +30,14 @@
                             <input type="text" placeholder="e.g tata" name="brand"
                                 class="w-full border px-3 py-2 rounded">
                         </div>
+                        <!-- category -->
                         <div class="mb-3 flex flex-col">
                             <label for="">Category</label>
                             <select name="category_id" class="w-full border px-3 py-2 rounded">
                                 <option value="">Select Category</option>
                                 <?php
                                 $category = calling_data($connect, "category");
-                                foreach ($category as $cat) {
+                                  foreach ($category as $cat) {
                                     ?>
                                     <option value="<?php echo $cat['id']; ?>"><?php echo $cat['cat_title']; ?></option>
                                 <?php } ?>
@@ -60,7 +64,7 @@
                                 class="w-full border px-3 py-2 rounded">
                         </div>
                         <div class="mb-3 flex flex-col">
-                            <input type="submit" name="create " value="create" class="w-full border px-3 py-2 rounded">
+                            <input type="submit" name="create" value="create" class="w-full bg-green-500 border px-3 py-2 rounded">
                         </div>
                     </form>
                     <?php
@@ -68,7 +72,7 @@
 
                         $image = $_FILES['image']['name'];
                         $tmp_image = $_FILES['image']['tmp_name'];
-                        move_uploaded_file($tmp_image, "../images/product_images/$image");
+                        move_uploaded_file($tmp_image, "../resorce/product_image/$image");
 
                         $data = [
                             'title' => $_POST['title'],
@@ -79,13 +83,12 @@
                             'description' => $_POST['description'],
                             'image' => $image
                         ];
-
-                        if (insert_data($connect, "products", $data)) {
-                            redirect("manage_products.php");
+                        if (insert_data($connect, "product", $data)) {
+                            redirect("manage_product.php");
+                            msg("product created successfully");
                         } else {
                             msg("creating products failed");
                         }
-
                     }
                     ?>
                 </div>

@@ -29,6 +29,27 @@
                             <th class="border p-3">Action</th>
                         </tr>
                     </thead>
+                    <tbody>
+                         <?php 
+                                $data = calling_data($connect, "product JOIN category ON product.category_id = category.id");
+                                foreach($data as $d){
+                                ?>
+                                <tr>
+                                    <td class="border p-3"><?php echo $d['id'];?></td>
+                                    <td class="border p-3"><?php echo $d['title'];?></td>
+                                    <td class="border p-3"><?php echo $d['cat_title'];?></td>
+                                    <td class="border p-3">
+                                        ₹<?php echo $d['discount_price'];?>
+                                        <del>₹<?php echo $d['price'];?></del>
+                                    </td>
+                                    <td class="border p-3">
+                                        <img src='../resorce/product_images/<?php echo $d['image'];?>' width="100px"/></td>
+                                    <td class="border p-3">
+                                        <a href="" class="bg-red-500 text-white px-3 py-2 text-xs">X</a>
+                                    </td>
+                                </tr>
+                                <?php } ?>
+                    </tbody>
                 </table>
             </div>
         </div></div>
